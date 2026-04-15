@@ -1,0 +1,20 @@
+# whisper_service/requirements.txt 
+# ──────────────────────────────────────────────────────────────────── 
+# Tested with Python 3.11.9 on macOS, Ubuntu 22.04, Windows 11 
+# ──────────────────────────────────────────────────────────────────── 
+  
+# Core — Whisper runner (CPU-optimized via CTranslate2) 
+faster-whisper==1.0.3 
+# ctranslate2 is auto-installed as a dependency — DO NOT pin it here 
+  
+# Audio preprocessing bindings 
+ffmpeg-python==0.2.0 
+  
+# FastAPI microservice 
+fastapi==0.111.0 
+uvicorn[standard]==0.30.1 
+python-multipart==0.0.9 
+  
+# Utilities 
+python-dotenv==1.0.1 
+requests==2.32.3

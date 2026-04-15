@@ -1,0 +1,19 @@
+version: '3.9' 
+
+services: 
+  whisper: 
+    image: eduvoice-whisper:1.0.0 
+    build: . 
+    ports: 
+      - '8001:8001'
+    environment: 
+      CT2_INTER_THREADS: '4' 
+    deploy: 
+      resources: 
+        limits: 
+          memory: 2G 
+    healthcheck: 
+      test: ['CMD','curl','-f','http://localhost:8001/health'] 
+      interval: 15s 
+      timeout: 10s 
+      retries: 5
